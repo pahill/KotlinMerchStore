@@ -1,26 +1,20 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import org.jetbrains.kotlin.gradle.swiftexport.ExperimentalSwiftExportDsl
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidMultiplatformLibrary)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.kmpNativeCoroutines)
 }
 
 kotlin {
-    iosArm64()
-    iosSimulatorArm64()
-
-    export {
-        @OptIn(ExperimentalSwiftExportDsl::class)
-        swift {
-            // Root module name
-            moduleName = "Shared"
-            // Collapse rule
-            rootPackage = "com.jetbrains.kotlincinema"
-
-            // Register :shared:embedSwiftExportForXcode task
-            xcodeIntegration {
-            }
+    listOf(
+        iosArm64(),
+        iosSimulatorArm64()
+    ).forEach { iosTarget ->
+        iosTarget.binaries.framework {
+            baseName = "Shared"
+            isStatic = true
         }
     }
 
@@ -39,6 +33,9 @@ kotlin {
         }
     }
     sourceSets {
+        all {
+            languageSettings.optIn("kotlin.experimental.ExperimentalObjCName")
+        }
         commonMain.dependencies {
             implementation(libs.kotlinx.coroutines.core)
         }

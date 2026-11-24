@@ -8,7 +8,7 @@ struct StaffView: View {
         GridItem(.flexible(), spacing: 14)
     ]
 
-    private let staffMembers: [StaffMember] = getInitialStaffActivities().map { update in
+    private let staffMembers: [StaffMember] = ShopConfigKt.getInitialStaffActivities().map { update in
         StaffMember(name: update.staffMember, activity: update.activity)
     }
 
@@ -84,46 +84,43 @@ private struct StaffMember: Identifiable {
 
 private extension StaffActivity {
     var displayTitle: String {
-        switch self.sealedType() {
-        case .watchingFilm:
+        if self is StaffActivity.WatchingFilm {
             return "Watching film"
-        case .greetingCustomers:
+        } else if self is StaffActivity.GreetingCustomers {
             return "Greeting customers"
-        case .sellingTickets:
+        } else if self is StaffActivity.SellingTickets {
             return "Selling tickets"
-        case .managingCinema:
+        } else if self is StaffActivity.ManagingCinema {
             return "Managing cinema"
-        default:
+        } else {
             return "Selling snacks"
         }
     }
 
     var symbol: String {
-        switch self.sealedType() {
-        case .watchingFilm:
+        if self is StaffActivity.WatchingFilm {
             return "film"
-        case .greetingCustomers:
+        } else if self is StaffActivity.GreetingCustomers {
             return "hand.wave.fill"
-        case .sellingTickets:
+        } else if self is StaffActivity.SellingTickets {
             return "ticket.fill"
-        case .managingCinema:
+        } else if self is StaffActivity.ManagingCinema {
             return "briefcase.fill"
-        default:
+        } else {
             return "popcorn.fill"
         }
     }
 
     var color: Color {
-        switch self.sealedType() {
-        case .watchingFilm:
+        if self is StaffActivity.WatchingFilm {
             return .indigo
-        case .greetingCustomers:
+        } else if self is StaffActivity.GreetingCustomers {
             return Color(red: 0.62, green: 0.42, blue: 0.86)
-        case .sellingTickets:
+        } else if self is StaffActivity.SellingTickets {
             return .purple
-        case .managingCinema:
+        } else if self is StaffActivity.ManagingCinema {
             return Color(red: 0.36, green: 0.18, blue: 0.56)
-        default:
+        } else {
             return Color(red: 0.72, green: 0.33, blue: 0.82)
         }
     }

@@ -1,5 +1,6 @@
 package com.jetbrains.kotlincinema
 
+import com.rickclephas.kmp.nativecoroutines.NativeCoroutines
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -7,6 +8,7 @@ import kotlin.time.Duration.Companion.seconds
 
 fun getCinemaName() = "Kotlin Cinema Nouveau"
 
+@NativeCoroutines
 suspend fun getRunningFilms(): List<String> {
     delay(1.seconds)
     return films
@@ -31,6 +33,7 @@ val staffMembers = listOf("Svetlana", "Seb", "Marton", "Pamela", "Frederik", "Si
 
 data class TicketSale(val film: String, val tickets: Int)
 
+@NativeCoroutines
 fun getTicketsSold(): Flow<TicketSale> = flow {
     repeat(100) {
         val film = films.random()
@@ -43,6 +46,7 @@ fun getTicketsSold(): Flow<TicketSale> = flow {
 
 data class SnackSale(val id: Int, val snack: String, val quantity: Int, val paidByCard: Boolean)
 
+@NativeCoroutines
 fun getSnacksSold(): Flow<SnackSale> = flow {
     repeat(100) { index ->
         val snack = snacks.random()
@@ -98,6 +102,7 @@ fun getInitialSnackInventory(): SnackInventory = SnackInventory(
     cashSalesCount = 0
 )
 
+@NativeCoroutines
 fun getSnackInventoryUpdates(): Flow<SnackInventory> = flow {
     var inventory = getInitialSnackInventory()
     getSnacksSold().collect { sale ->
@@ -130,6 +135,7 @@ fun getInitialStaffActivities(): List<StaffActivityUpdate> = staffMembers.map { 
     )
 }
 
+@NativeCoroutines
 fun getStaffActivityUpdates(): Flow<List<StaffActivityUpdate>> = flow {
     repeat (100) {
         delay(3.seconds)

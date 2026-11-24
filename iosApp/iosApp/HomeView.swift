@@ -106,7 +106,7 @@ struct HomeView: View {
                     .foregroundStyle(.white.opacity(0.82))
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
-                Text(getCinemaName())
+                Text(ShopConfigKt.getCinemaName())
                     .font(.title2.weight(.bold))
                     .foregroundStyle(.white)
                 Text("Your Favourite Films. Written in Kotlin.")

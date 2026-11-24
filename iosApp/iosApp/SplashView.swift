@@ -45,7 +45,7 @@ struct SplashView: View {
                         .frame(height: 250)
 
                         VStack(spacing: 10) {
-                            Text(getCinemaName())
+                            Text(ShopConfigKt.getCinemaName())
                                 .font(.system(size: 32, weight: .bold, design: .rounded))
                                 .foregroundStyle(.white)
                                 .multilineTextAlignment(.center)
