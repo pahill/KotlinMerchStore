@@ -93,7 +93,7 @@ final class CinemaStore: ObservableObject {
 
 private func loadSales() async {
     do {
-        for try await ticketSale in getTicketsSold().asAsyncSequence() {
+        for try await ticketSale in getTicketsSold(times: 5).asAsyncSequence() {
             guard let sale = TicketSaleEntry(sale: ticketSale) else { continue }
             withAnimation(.snappy) {
                 sales.insert(sale, at: 0)

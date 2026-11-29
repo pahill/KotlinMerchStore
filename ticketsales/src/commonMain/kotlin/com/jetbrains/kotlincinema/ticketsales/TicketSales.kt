@@ -7,8 +7,8 @@ import kotlin.time.Duration.Companion.seconds
 
 data class TicketSale(val film: String, val tickets: Int)
 
-fun getTicketsSold() = flow {
-    repeat(100) {
+fun getTicketsSold(times: Int) = flow {
+    repeat(times) {
         val film = films.random()
         val tickets = (1..5).random()
 
