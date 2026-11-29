@@ -1,4 +1,8 @@
 import Shared
+import Inventory
+import RunningFilms
+import Staff
+import TicketSales
 import SwiftUI
 
 struct StaffView: View {
@@ -8,7 +12,7 @@ struct StaffView: View {
         GridItem(.flexible(), spacing: 14)
     ]
 
-    private let staffMembers: [StaffMember] = ShopConfigKt.getInitialStaffActivities().map { update in
+    private let staffMembers: [StaffMember] = getInitialStaffActivities().map { update in
         StaffMember(name: update.staffMember, activity: update.activity)
     }
 

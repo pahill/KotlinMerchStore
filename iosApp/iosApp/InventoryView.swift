@@ -1,4 +1,8 @@
 import Shared
+import Inventory
+import RunningFilms
+import Staff
+import TicketSales
 import SwiftUI
 
 struct InventoryView: View {

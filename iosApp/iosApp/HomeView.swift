@@ -1,4 +1,8 @@
 import Shared
+import Inventory
+import RunningFilms
+import Staff
+import TicketSales
 import Charts
 import SwiftUI
 
@@ -106,7 +110,7 @@ struct HomeView: View {
                     .foregroundStyle(.white.opacity(0.82))
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
-                Text(ShopConfigKt.getCinemaName())
+                Text(getCinemaName())
                     .font(.title2.weight(.bold))
                     .foregroundStyle(.white)
                 Text("Your Favourite Films. Written in Kotlin.")

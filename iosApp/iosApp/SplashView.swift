@@ -1,4 +1,8 @@
 import Shared
+import Inventory
+import RunningFilms
+import Staff
+import TicketSales
 import SwiftUI
 
 struct SplashView: View {
@@ -45,7 +49,7 @@ struct SplashView: View {
                         .frame(height: 250)
 
                         VStack(spacing: 10) {
-                            Text(ShopConfigKt.getCinemaName())
+                            Text(getCinemaName())
                                 .font(.system(size: 32, weight: .bold, design: .rounded))
                                 .foregroundStyle(.white)
                                 .multilineTextAlignment(.center)

@@ -30,3 +30,7 @@ dependencyResolutionManagement {
 include(":androidApp")
 include(":sharedLogic")
 include(":sharedUI")
+include(":inventory")
+include(":runningfilms")
+include(":staff")
+include(":ticketsales")
