@@ -8,4 +8,6 @@ suspend fun getRunningFilms(): List<String> {
     return films
 }
 
+fun getNumberOfRunningFilms(): Int? = films.size
+
 val films = listOf("Kotlinrunner", "Run, Kodee, Run", "Three Kodee Problem")

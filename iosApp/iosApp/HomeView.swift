@@ -14,11 +14,14 @@ struct HomeView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     heroCard
+                    
+                    let filmsRunning: Int32 = getNumberOfRunningFilms() ?? 0
+                    let cinemaName: String = getCinemaName()
 
                     HStack(spacing: 14) {
                         metricCard(
                             title: "Films showing",
-                            value: store.isLoadingFilms && store.films.isEmpty ? "—" : "\(store.films.count)",
+                            value: "\(filmsRunning)",
                             symbol: "film"
                         )
                         metricCard(

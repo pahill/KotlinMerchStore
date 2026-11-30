@@ -1,5 +1,8 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.plugin.mpp.export.SwiftExportConfigurationDsl
+import org.jetbrains.kotlin.gradle.plugin.mpp.export.SwiftExportVisibility
 import org.jetbrains.kotlin.gradle.swiftexport.ExperimentalSwiftExportDsl
+import org.jetbrains.kotlin.gradle.plugin.mpp.export.SwiftExportIntegration
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -16,7 +19,8 @@ kotlin {
         swift {
             moduleName = "Shared"
             rootPackage = "com.jetbrains.kotlincinema"
-            xcodeIntegration()
+            xcodeIntegration {
+            }
         }
     }
 
