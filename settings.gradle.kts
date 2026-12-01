@@ -1,4 +1,4 @@
-rootProject.name = "KotlinMerchStore"
+rootProject.name = "KotlinCinema"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {

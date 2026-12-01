@@ -16,8 +16,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import org.jetbrains.compose.resources.painterResource
 
-import kotlinmerchstore.sharedui.generated.resources.Res
-import kotlinmerchstore.sharedui.generated.resources.compose_multiplatform
+import kotlincinema.sharedui.generated.resources.Res
+import kotlincinema.sharedui.generated.resources.compose_multiplatform
 
 @Composable
 @Preview
