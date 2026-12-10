@@ -88,43 +88,46 @@ private struct StaffMember: Identifiable {
 
 private extension StaffActivity {
     var displayTitle: String {
-        if self is StaffActivity.WatchingFilm {
+        switch self.sealedType() {
+        case .watchingFilm:
             return "Watching film"
-        } else if self is StaffActivity.GreetingCustomers {
+        case.greetingCustomers:
             return "Greeting customers"
-        } else if self is StaffActivity.SellingTickets {
+        case .sellingTickets:
             return "Selling tickets"
-        } else if self is StaffActivity.ManagingCinema {
+        case .managingCinema:
             return "Managing cinema"
-        } else {
+        case .sellingSnacks:
             return "Selling snacks"
         }
     }
 
     var symbol: String {
-        if self is StaffActivity.WatchingFilm {
+        switch self.sealedType() {
+        case .watchingFilm:
             return "film"
-        } else if self is StaffActivity.GreetingCustomers {
+        case .greetingCustomers:
             return "hand.wave.fill"
-        } else if self is StaffActivity.SellingTickets {
+        case .sellingTickets:
             return "ticket.fill"
-        } else if self is StaffActivity.ManagingCinema {
+        case .managingCinema:
             return "briefcase.fill"
-        } else {
+        case .sellingSnacks:
             return "popcorn.fill"
         }
     }
 
     var color: Color {
-        if self is StaffActivity.WatchingFilm {
+        switch self.sealedType() {
+        case .watchingFilm:
             return .indigo
-        } else if self is StaffActivity.GreetingCustomers {
+        case .greetingCustomers:
             return Color(red: 0.62, green: 0.42, blue: 0.86)
-        } else if self is StaffActivity.SellingTickets {
+        case .sellingTickets:
             return .purple
-        } else if self is StaffActivity.ManagingCinema {
+        case .managingCinema:
             return Color(red: 0.36, green: 0.18, blue: 0.56)
-        } else {
+        case .sellingSnacks:
             return Color(red: 0.72, green: 0.33, blue: 0.82)
         }
     }
