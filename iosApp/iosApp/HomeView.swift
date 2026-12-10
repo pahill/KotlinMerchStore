@@ -11,10 +11,11 @@ struct HomeView: View {
                 VStack(alignment: .leading, spacing: 24) {
                     heroCard
 
+                    let filmsRunning: KotlinInt? = ShopConfigKt.getNumberOfRunningFilms()
                     HStack(spacing: 14) {
                         metricCard(
                             title: "Films showing",
-                            value: store.isLoadingFilms && store.films.isEmpty ? "—" : "\(store.films.count)",
+                            value: "\(filmsRunning ?? 0)",
                             symbol: "film"
                         )
                         metricCard(

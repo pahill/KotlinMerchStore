@@ -84,44 +84,53 @@ private struct StaffMember: Identifiable {
 
 private extension StaffActivity {
     var displayTitle: String {
-        if self is StaffActivity.WatchingFilm {
+        switch self {
+        case is StaffActivity.WatchingFilm:
             return "Watching film"
-        } else if self is StaffActivity.GreetingCustomers {
+        case is StaffActivity.GreetingCustomers:
             return "Greeting customers"
-        } else if self is StaffActivity.SellingTickets {
+        case is StaffActivity.SellingTickets:
             return "Selling tickets"
-        } else if self is StaffActivity.ManagingCinema {
+        case is StaffActivity.ManagingCinema:
             return "Managing cinema"
-        } else {
+        case is StaffActivity.SellingSnacks:
             return "Selling snacks"
+        default:
+            return "Unknown snack"
         }
     }
 
     var symbol: String {
-        if self is StaffActivity.WatchingFilm {
+        switch self {
+        case is StaffActivity.WatchingFilm:
             return "film"
-        } else if self is StaffActivity.GreetingCustomers {
+        case is StaffActivity.GreetingCustomers:
             return "hand.wave.fill"
-        } else if self is StaffActivity.SellingTickets {
+        case is StaffActivity.SellingTickets:
             return "ticket.fill"
-        } else if self is StaffActivity.ManagingCinema {
+        case is StaffActivity.ManagingCinema:
             return "briefcase.fill"
-        } else {
+        case is StaffActivity.SellingSnacks:
             return "popcorn.fill"
+        default:
+            return "film"
         }
     }
 
     var color: Color {
-        if self is StaffActivity.WatchingFilm {
+        switch self {
+        case is StaffActivity.WatchingFilm:
             return .indigo
-        } else if self is StaffActivity.GreetingCustomers {
+        case is StaffActivity.GreetingCustomers:
             return Color(red: 0.62, green: 0.42, blue: 0.86)
-        } else if self is StaffActivity.SellingTickets {
+        case is StaffActivity.SellingTickets:
             return .purple
-        } else if self is StaffActivity.ManagingCinema {
+        case is StaffActivity.ManagingCinema:
             return Color(red: 0.36, green: 0.18, blue: 0.56)
-        } else {
+        case is StaffActivity.SellingSnacks:
             return Color(red: 0.72, green: 0.33, blue: 0.82)
+        default:
+            return .indigo
         }
     }
 }

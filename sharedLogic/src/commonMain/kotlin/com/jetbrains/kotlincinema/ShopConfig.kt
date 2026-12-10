@@ -150,3 +150,5 @@ sealed class StaffActivity {
     object SellingSnacks : StaffActivity()
     object ManagingCinema : StaffActivity()
 }
+
+fun getNumberOfRunningFilms(): Int? = films.size
